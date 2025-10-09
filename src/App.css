@@ -1,0 +1,83 @@
+.DifficultyContainer {
+  font-family: 'Saiyan Sans', sans-serif;
+  background-color: #E9E9E9;
+  width: fit-content;
+  font-size: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 1.4rem;
+  border: 10px solid black;
+  box-sizing: border-box;
+  transition: transform 0.2s ease-in;
+}
+
+.DifficultyContainer:hover {
+  transform: scale(1.1, 1.1);
+  box-shadow: 5px 5px 5px 5px rebeccapurple;
+  cursor: url('./assets/katana.svg') 16 16, auto;
+}
+
+.DifficultyContainer>div {
+  letter-spacing: 0.1rem;
+  font-weight: 100;
+}
+
+.title {
+  transition: transform 0.2s ease-in;
+}
+
+.title:hover {
+  transform: scale(1.1, 1.1);
+  cursor: pointer;
+}
+
+.easy,
+.medium,
+.hard {
+  margin-left: 1rem;
+}
+
+.easy {
+  margin-top: 1rem;
+}
+
+.DifficultyContainer>div:hover {
+  color: rgb(94, 94, 221);
+}
+
+.Speaker {
+  font-size: 2.5rem;
+  border-radius: 100%;
+  background-color: yellow;
+  width: fit-content;
+  text-align: center;
+  padding: 1rem;
+  transform: rotate(45deg);
+  position: absolute;
+  bottom: 5rem;
+}
+
+.Speaker:hover {
+  cursor: pointer;
+  background-color: red;
+}
+
+.loader {
+  height: 8rem;
+  width: 8rem;
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  animation: rotate linear 0.3s infinite;
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
