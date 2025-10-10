@@ -20,7 +20,24 @@ function App() {
   const [VisibilityContainer, setVisibilityContainer] = useState(true);
   const [loaderVisibility, setLoaderVisibility] = useState("hidden");
   const [CurrentData, setCurrentData] = useState([]);
-  const [Counter, setCounter] = useState(0);
+  const [CardArray, setCardArray] = useState([]);
+  const [CardVisibility, setCardVisibility] = useState("none");
+  const [C, setC] = useState(0);
+
+  for (let i = 0; i < CurrentData.length; i++) {
+    CardArray.push(
+      <Card
+        src={CurrentData[i].image}
+        Name={CurrentData[i].name}
+        id={CurrentData[i].id}
+        CurrentData={CurrentData}
+        obj={CurrentData[i]}
+        setCardArray={setCardArray}
+        setCurrentData={setCurrentData}
+      />
+    );
+  }
+
   const DifficultySelection = (event) => {
     setDifficulty(event.currentTarget.textContent);
   };
@@ -55,11 +72,11 @@ function App() {
           }));
           MapDataAndDifficulty(data.items);
         })
-        .then(setLoaderVisibility("hidden"));
+        .then(setLoaderVisibility("hidden"))
+        .then(setCardVisibility("flex"));
     }, "500");
-  }, [Counter]);
+  }, [C]);
 
-  console.log(CurrentData);
   return (
     <>
       <div style={{ display: "flex", flexDirection: "column", gap: "8rem" }}>
@@ -72,6 +89,8 @@ function App() {
               setVisibilityContainer(true);
               setLoaderVisibility("hidden");
               setCurrentData([]);
+              setCardVisibility("none");
+              setCardArray([]);
             }}
           ></img>
         </div>
@@ -86,12 +105,15 @@ function App() {
           setVisibilityContainer={setVisibilityContainer}
           setLoaderVisibility={setLoaderVisibility}
           setCardNumber={setCardNumber}
-          Counter={Counter}
-          setCounter={setCounter}
+          Counter={C}
+          setCounter={setC}
           map={map}
         />
+        <div className="ContainerCards" style={{ display: CardVisibility }}>
+          {CardArray}
+        </div>
+        <Speaker />
       </div>
-      <Speaker />
     </>
   );
 }

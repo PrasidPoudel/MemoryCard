@@ -1,14 +1,14 @@
 function DifficultyContainer(props) {
-  let visibility = "visible";
+  let visibility = "flex";
   if (props.VisibilityContainer === false) {
-    visibility = "hidden";
+    visibility = "none";
   } else {
-    visibility = "visible";
+    visibility = "flex";
   }
   return (
     <div
       className="DifficultyContainer"
-      style={{ padding: "1.5rem", alignSelf: "center", visibility: visibility }}
+      style={{ padding: "1.5rem", alignSelf: "center", display: visibility }}
     >
       <div className="select-difficulty">Select a Difficulty Level</div>
       <div
@@ -18,6 +18,7 @@ function DifficultyContainer(props) {
           props.setVisibilityContainer(false);
           props.setLoaderVisibility("visible");
           props.setCardNumber(props.map["EASY"]);
+          props.setCounter(props.Counter + 1);
         }}
       >
         EASY
@@ -29,6 +30,7 @@ function DifficultyContainer(props) {
           props.setVisibilityContainer(false);
           props.setLoaderVisibility("visible");
           props.setCardNumber(props.map["MEDIUM"]);
+          props.setCounter(props.Counter + 1);
         }}
       >
         MEDIUM
@@ -40,6 +42,7 @@ function DifficultyContainer(props) {
           props.setVisibilityContainer(false);
           props.setLoaderVisibility("visible");
           props.setCardNumber(props.map["HARD"]);
+          props.setCounter(props.Counter + 1);
         }}
       >
         HARD
