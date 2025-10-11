@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import DifficultyContainer from "./Components/Difficulty";
@@ -7,6 +7,7 @@ import Speaker from "./Components/Speaker";
 import Card from "./Components/Card";
 import loader from "./assets/ball.png";
 import "./App.css";
+import GameOver from "./Components/GameOver";
 
 function App() {
   let map = {
@@ -23,7 +24,15 @@ function App() {
   const [CardArray, setCardArray] = useState([]);
   const [CardVisibility, setCardVisibility] = useState("none");
   const [C, setC] = useState(0);
+  const [CurrentScore, setCurrentScore] = useState(0);
+  const [BestScore, setBestScore] = useState(0);
+  const [Decision, setDecision] = useState("");
+  const dialogbox = useRef(null);
 
+  if (CurrentScore > BestScore) {
+    setBestScore(CurrentScore);
+    setCardArray([]);
+  }
   for (let i = 0; i < CurrentData.length; i++) {
     CardArray.push(
       <Card
@@ -34,22 +43,20 @@ function App() {
         obj={CurrentData[i]}
         setCardArray={setCardArray}
         setCurrentData={setCurrentData}
+        CurrentScore={CurrentScore}
+        setCurrentScore={setCurrentScore}
+        CardNumber={CardNumber}
+        setDecision={setDecision}
+        dialogbox={dialogbox}
       />
     );
   }
-
   const DifficultySelection = (event) => {
     setDifficulty(event.currentTarget.textContent);
   };
 
   function MapDataAndDifficulty(data) {
-    if (Difficulty === "EASY") {
-      setCurrentData(() => GetData(6, 51, data));
-    } else if (Difficulty === "MEDIUM") {
-      setCurrentData(() => GetData(12, 45, data));
-    } else if (Difficulty === "HARD") {
-      setCurrentData(() => GetData(56, 2, data));
-    }
+    setCurrentData(() => GetData(map[Difficulty], 57 - map[Difficulty], data));
   }
 
   function GetData(ItemNumbers, RandomNumber, data) {
@@ -79,7 +86,7 @@ function App() {
 
   return (
     <>
-      <div style={{ display: "flex", flexDirection: "column", gap: "8rem" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: "6rem" }}>
         <div>
           <img
             src={header}
@@ -91,6 +98,7 @@ function App() {
               setCurrentData([]);
               setCardVisibility("none");
               setCardArray([]);
+              setCurrentScore(0);
             }}
           ></img>
         </div>
@@ -99,6 +107,10 @@ function App() {
           className="loader"
           style={{ visibility: loaderVisibility }}
         />
+        <div className="scoreContainer">
+          <div>CurrentScore: {CurrentScore}</div>
+          <div>BestScore: {BestScore}</div>
+        </div>
         <DifficultyContainer
           VisibilityContainer={VisibilityContainer}
           DifficultySelection={DifficultySelection}
@@ -113,6 +125,15 @@ function App() {
           {CardArray}
         </div>
         <Speaker />
+        <GameOver
+          Decision={Decision}
+          ref={dialogbox}
+          setCardVisibility={setCardVisibility}
+          setVisibilityContainer={setVisibilityContainer}
+          setCardArray={setCardArray}
+          setCurrentScore={setCurrentScore}
+          setCurrentData={setCurrentData}
+        />
       </div>
     </>
   );

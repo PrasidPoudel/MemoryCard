@@ -57,12 +57,10 @@ body {
   width: fit-content;
   text-align: center;
   padding: 1rem;
-  transform: rotate(45deg);
 }
 
 .Speaker:hover {
   cursor: pointer;
-  background-color: red;
 }
 
 .loader {
@@ -104,6 +102,7 @@ body {
   font-size: 2.5rem;
   font-family: 'Saiyan Sans';
   letter-spacing: 2px;
+  color: #550000;
   margin-top: auto;
 }
 
@@ -121,4 +120,53 @@ body {
 
 .Card:hover {
   cursor: pointer;
+}
+
+@media only screen and (min-width: 768px) {
+  .scoreContainer {
+    position: absolute;
+    right: 0;
+  }
+}
+
+.scoreContainer {
+  background-color: black;
+  display: flex;
+  color: white;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: 1rem;
+  gap: 1rem;
+  font-size: 1.5rem;
+}
+
+@media only screen and (max-width: 600px) {
+  .loader {
+    top: 70%;
+    left: 50%;
+  }
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  justify-content: center;
+  border-radius: 1rem;
+}
+
+dialog[open]>div {
+  font-size: 2rem;
+  font-family: "Saiyan Sans";
+  color: orange;
+  align-self: center;
+}
+
+dialog[open]>button {
+  padding: 0.5rem;
+  border-radius: 1rem;
+  background-color: blue;
+  width: fit-content;
+  font-size: 1.6rem;
+  color: white;
 }

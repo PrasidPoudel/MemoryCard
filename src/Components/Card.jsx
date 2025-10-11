@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Tilt from "react-parallax-tilt";
 function Card(props) {
   function RandomizeArray(arr) {
@@ -26,7 +27,17 @@ function Card(props) {
         id={props.id}
         onClick={() => {
           let element = props.CurrentData.filter((ele) => ele.id === props.id);
-          
+          if (element[0].isClicked === true) {
+            props.setDecision("lose");
+            props.dialogbox.current.showModal();
+            props.setCardArray([]);
+            return;
+          } else if (props.CurrentScore === props.CardNumber - 1) {
+            props.setDecision("Won !!");
+            props.dialogbox.current.showModal();
+            props.setCardArray([]);
+          }
+          props.setCurrentScore((score) => score + 1);
           element[0].isClicked = true;
           props.setCardArray([]);
           let arr = RandomizeArray(props.CurrentData);
