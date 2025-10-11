@@ -69,7 +69,9 @@ function App() {
 
   useEffect(() => {
     setTimeout(() => {
-      fetch("https://dragonball-api.com/api/characters?limit=58")
+      fetch("https://dragonball-api.com/api/characters?limit=58", {
+        mode: "cors",
+      })
         .then((response) => response.json())
         .then((data) => {
           data.items = data.items.map((character) => ({
