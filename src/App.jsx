@@ -28,6 +28,7 @@ function App() {
   const [BestScore, setBestScore] = useState(0);
   const [Decision, setDecision] = useState("");
   const dialogbox = useRef(null);
+  console.log(CurrentData);
   if (CurrentScore > BestScore) {
     setBestScore(CurrentScore);
     setCardArray([]);
@@ -71,6 +72,7 @@ function App() {
     setTimeout(() => {
       fetch("https://dragonball-api.com/api/characters?limit=58", {
         mode: "cors",
+        header: "Access-Control-Allow-Origin",
       })
         .then((response) => response.json())
         .then((data) => {
