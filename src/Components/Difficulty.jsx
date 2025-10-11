@@ -16,9 +16,10 @@ function DifficultyContainer(props) {
         onClick={(event) => {
           props.DifficultySelection(event);
           props.setVisibilityContainer(false);
-          props.setLoaderVisibility("visible");
+          props.setLoaderVisibility("block");
           props.setCardNumber(props.map["EASY"]);
           props.setCounter(props.Counter + 1);
+          props.setCardVisibility("flex");
         }}
       >
         EASY
@@ -28,9 +29,10 @@ function DifficultyContainer(props) {
         onClick={(event) => {
           props.DifficultySelection(event);
           props.setVisibilityContainer(false);
-          props.setLoaderVisibility("visible");
+          props.setLoaderVisibility("block");
           props.setCardNumber(props.map["MEDIUM"]);
           props.setCounter(props.Counter + 1);
+          props.setCardVisibility("flex");
         }}
       >
         MEDIUM
@@ -40,9 +42,10 @@ function DifficultyContainer(props) {
         onClick={(event) => {
           props.DifficultySelection(event);
           props.setVisibilityContainer(false);
-          props.setLoaderVisibility("visible");
+          props.setLoaderVisibility("block");
           props.setCardNumber(props.map["HARD"]);
           props.setCounter(props.Counter + 1);
+          props.setCardVisibility("flex");
         }}
       >
         HARD

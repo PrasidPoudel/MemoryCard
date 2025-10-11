@@ -19,7 +19,7 @@ function App() {
   const [CardNumber, setCardNumber] = useState(0);
   const [Difficulty, setDifficulty] = useState("");
   const [VisibilityContainer, setVisibilityContainer] = useState(true);
-  const [loaderVisibility, setLoaderVisibility] = useState("hidden");
+  const [loaderVisibility, setLoaderVisibility] = useState("none");
   const [CurrentData, setCurrentData] = useState([]);
   const [CardArray, setCardArray] = useState([]);
   const [CardVisibility, setCardVisibility] = useState("none");
@@ -28,7 +28,6 @@ function App() {
   const [BestScore, setBestScore] = useState(0);
   const [Decision, setDecision] = useState("");
   const dialogbox = useRef(null);
-
   if (CurrentScore > BestScore) {
     setBestScore(CurrentScore);
     setCardArray([]);
@@ -56,7 +55,7 @@ function App() {
   };
 
   function MapDataAndDifficulty(data) {
-    setCurrentData(() => GetData(map[Difficulty], 57 - map[Difficulty], data));
+    setCurrentData(GetData(map[Difficulty], 57 - map[Difficulty], data));
   }
 
   function GetData(ItemNumbers, RandomNumber, data) {
@@ -79,8 +78,7 @@ function App() {
           }));
           MapDataAndDifficulty(data.items);
         })
-        .then(setLoaderVisibility("hidden"))
-        .then(setCardVisibility("flex"));
+        .then(setLoaderVisibility("none"));
     }, "500");
   }, [C]);
 
@@ -94,7 +92,7 @@ function App() {
             className="title"
             onClick={(event) => {
               setVisibilityContainer(true);
-              setLoaderVisibility("hidden");
+              setLoaderVisibility("none");
               setCurrentData([]);
               setCardVisibility("none");
               setCardArray([]);
@@ -105,7 +103,7 @@ function App() {
         <img
           src={loader}
           className="loader"
-          style={{ visibility: loaderVisibility }}
+          style={{ display: loaderVisibility }}
         />
         <div className="scoreContainer">
           <div>CurrentScore: {CurrentScore}</div>
@@ -118,6 +116,7 @@ function App() {
           setLoaderVisibility={setLoaderVisibility}
           setCardNumber={setCardNumber}
           Counter={C}
+          setCardVisibility={setCardVisibility}
           setCounter={setC}
           map={map}
         />

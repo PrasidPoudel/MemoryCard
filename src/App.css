@@ -83,7 +83,6 @@ body {
 }
 
 .ContainerCards {
-  display: flex;
   flex-wrap: wrap;
   align-self: center;
   gap: 2rem;
