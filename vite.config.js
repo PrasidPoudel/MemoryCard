@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://172.16.1.157:8002",
+        target: "https://dragonball-api.com/api/characters?limit=58",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },
